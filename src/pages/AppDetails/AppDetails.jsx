@@ -3,6 +3,7 @@ import { useLoaderData, useParams } from "react-router";
 import download from "../../assets/icon-downloads.png";
 import rating from "../../assets/icon-ratings.png";
 import review from "../../assets/icon-review.png";
+import { addToStoreDB } from "../../utility/addToDB";
 
 const AppDetails = () => {
   const { id } = useParams();
@@ -11,6 +12,12 @@ const AppDetails = () => {
   const singleApp = data.find((app) => app.id === appId);
   const { image, description, reviews, ratingAvg, size, title, downloads } =
     singleApp;
+
+  const handleInstallation = (id) => {
+    // ggggggg
+    addToStoreDB(id);
+  };
+
   return (
     <div className="m-14">
       <div className="flex gap-10">
@@ -45,7 +52,10 @@ const AppDetails = () => {
               <h3 className="font-bold text-3xl">{reviews}M</h3>
             </div>
           </div>
-          <button className="bg-green-600 text-white rounded-sm px-6 py-2">
+          <button
+            onClick={() => handleInstallation(id)}
+            className="bg-green-600 text-white rounded-sm px-6 py-2"
+          >
             install Now ({size})
           </button>
         </div>

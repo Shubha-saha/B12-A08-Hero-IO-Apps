@@ -12,6 +12,9 @@ const Navbar = () => {
       <Link to="/Apps">
         <li className="m-2">Apps</li>
       </Link>
+      <Link to="/appList">
+        <li className="m-2">Installation</li>
+      </Link>
     </>
   );
 
