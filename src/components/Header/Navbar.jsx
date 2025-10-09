@@ -52,7 +52,11 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
-        <a className="btn bg-gradient-to-l from-blue-600 to-blue-800 text-white">
+        <a
+          href="https://github.com/Shubha-saha"
+          target="_blank"
+          className="btn bg-gradient-to-l from-blue-600 to-blue-800 text-white"
+        >
           <Github /> Contribute
         </a>
       </div>

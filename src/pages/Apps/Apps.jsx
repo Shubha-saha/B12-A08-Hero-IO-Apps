@@ -1,9 +1,13 @@
 import React from "react";
+// import Softs from "../Softs/Softs";
+import { useLoaderData } from "react-router";
+import Apfts from "../Apfts/Apfts";
 
 const Apps = () => {
+  const data = useLoaderData();
   return (
     <div>
-      <h1>I am Apps</h1>
+      <Apfts data={data} page="apps"></Apfts>
     </div>
   );
 };
