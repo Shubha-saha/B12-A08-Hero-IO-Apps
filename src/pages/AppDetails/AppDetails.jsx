@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 import download from "../../assets/icon-downloads.png";
 import rating from "../../assets/icon-ratings.png";
@@ -13,8 +13,11 @@ const AppDetails = () => {
   const { image, description, reviews, ratingAvg, size, title, downloads } =
     singleApp;
 
+  const [installed, setInstalled] = useState(false);
+
   const handleInstallation = (id) => {
     addToStoreDB(id);
+    setInstalled(true);
   };
 
   return (
@@ -53,9 +56,14 @@ const AppDetails = () => {
           </div>
           <button
             onClick={() => handleInstallation(id)}
-            className="bg-green-600 text-white rounded-sm px-6 py-2"
+            className={`rounded-sm px-6 py-2 ${
+              installed
+                ? "bg-gray-500 cursor-not-allowed"
+                : "bg-green-600 text-white"
+            }`}
+            disabled={installed}
           >
-            install Now ({size})
+            {installed ? "Installed" : `Install Now (${size})`}
           </button>
         </div>
       </div>
