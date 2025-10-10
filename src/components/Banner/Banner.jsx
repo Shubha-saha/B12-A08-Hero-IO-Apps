@@ -17,13 +17,25 @@ const Banner = () => {
           into digital experiences that truly make an impact.
         </p>
         <div className="flex justify-center gap-2">
-          <button className="flex items-center px-4 py-2 border-2 border-gray-200 rounded-sm">
-            <Play />
-            Google Play
+          <button className="px-4 py-2 border-2 border-gray-200 rounded-sm">
+            <a
+              className="flex items-center"
+              href="https://play.google.com/store/games?hl=en"
+              target="_blank"
+            >
+              <Play />
+              Google Play
+            </a>
           </button>
-          <button className="flex items-center px-4 py-2 border-2 border-gray-200 rounded-sm">
-            <Box />
-            Apps Store
+          <button className="px-4 py-2 border-2 border-gray-200 rounded-sm">
+            <a
+              className="flex items-center"
+              href="https://www.apple.com/app-store/"
+              target="_blank"
+            >
+              <Box />
+              Apps Store
+            </a>
           </button>
         </div>
       </div>

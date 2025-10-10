@@ -1,20 +1,29 @@
 import React from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import logo from "../../assets/logo.png";
 import { Github } from "lucide-react";
 
 const Navbar = () => {
   const links = (
     <>
-      <Link to="/">
+      <NavLink
+        to="/"
+        className={({ isActive }) => `${isActive ? "underline" : ""}`}
+      >
         <li className="m-2">Home</li>
-      </Link>
-      <Link to="/Apps">
+      </NavLink>
+      <NavLink
+        to="/Apps"
+        className={({ isActive }) => `${isActive ? "underline" : ""}`}
+      >
         <li className="m-2">Apps</li>
-      </Link>
-      <Link to="/appList">
+      </NavLink>
+      <NavLink
+        to="/appList"
+        className={({ isActive }) => `${isActive ? "underline" : ""}`}
+      >
         <li className="m-2">Installation</li>
-      </Link>
+      </NavLink>
     </>
   );
 
@@ -46,7 +55,7 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">
+        <a href="http://localhost:5173/" className="btn btn-ghost text-xl">
           <img className="w-12 h-12" src={logo} alt="" />
           Hero.IO
         </a>

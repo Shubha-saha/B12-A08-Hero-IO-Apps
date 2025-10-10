@@ -1,13 +1,17 @@
 import React from "react";
+import logo from "../../assets/logo.png";
 
 const Footer = () => {
   return (
     <div>
       <footer className="footer footer-horizontal footer-center bg-base-200 text-base-content rounded p-10">
+        <figure className="flex gap-2">
+          <img className="w-8 h-8" src={logo} alt="" />
+          <h3 className="font-bold text-xl">Hero.IO</h3>
+        </figure>
         <nav className="grid grid-flow-col gap-4">
           <a className="link link-hover">About us</a>
           <a className="link link-hover">Contact</a>
-          <a className="link link-hover">Jobs</a>
           <a className="link link-hover">Press kit</a>
         </nav>
         <nav>

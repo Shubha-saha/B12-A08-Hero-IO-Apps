@@ -13,10 +13,10 @@ const Home = () => {
 
   console.log(data);
   return (
-    <div className="mt-14">
+    <div className="my-14">
       <Banner></Banner>
       <Softs data={data} page="home"></Softs>
-      <div className="navbar-end mt-4">
+      <div className="navbar-end mt-10">
         <a
           onClick={handleShowAll}
           className="btn bg-gradient-to-l from-blue-600 to-blue-800 text-white"
