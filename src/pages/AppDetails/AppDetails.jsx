@@ -14,13 +14,12 @@ const AppDetails = () => {
     singleApp;
 
   const handleInstallation = (id) => {
-    // ggggggg
     addToStoreDB(id);
   };
 
   return (
     <div className="m-14">
-      <div className="flex gap-10">
+      <div className="flex flex-col md:flex-row gap-10">
         <figure>
           <img className="w-[250px]" src={image} alt="" />
         </figure>

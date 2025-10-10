@@ -1,9 +1,7 @@
 const getStoreApp = () => {
   const storeAppSTR = localStorage.getItem("appList");
-
   if (storeAppSTR) {
-    const storeAppData = JSON.parse(storeAppSTR);
-    return storeAppData;
+    return JSON.parse(storeAppSTR);
   } else {
     return [];
   }
@@ -11,15 +9,25 @@ const getStoreApp = () => {
 
 const addToStoreDB = (id) => {
   const storeAppData = getStoreApp();
+  const numericId = parseInt(id);
+  const numericStoredData = storeAppData.map((item) => parseInt(item));
 
-  if (storeAppData.includes(id)) {
-    console.log("hello");
-    alert("already exist");
+  if (numericStoredData.includes(numericId)) {
+    alert("Already installed!");
   } else {
-    storeAppData.push(id);
-    const data = JSON.stringify(storeAppData);
-    localStorage.setItem("appList", data);
+    const updatedData = [...numericStoredData, numericId];
+    localStorage.setItem("appList", JSON.stringify(updatedData));
+    alert("App installed successfully!");
   }
 };
 
-export { addToStoreDB, getStoreApp };
+const removeApp = (id) => {
+  const storeAppData = getStoreApp();
+  const numericId = parseInt(id);
+  const remaining = storeAppData.filter(
+    (appId) => parseInt(appId) !== numericId
+  );
+  localStorage.setItem("appList", JSON.stringify(remaining));
+};
+
+export { addToStoreDB, getStoreApp, removeApp };

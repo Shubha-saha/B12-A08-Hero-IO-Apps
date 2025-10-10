@@ -10,8 +10,8 @@ const Apfts = ({ data }) => {
       <p className="text-center text-[#627382] mt-3">
         Explore All Trending Apps on the Market developed by us
       </p>
-      <div className="mt-6 flex justify-between">
-        <h2 className="font-bold text-2xl">(132) Apps Found</h2>
+      <div className="mt-6 flex flex-col-reverse md:flex-row justify-between gap-3">
+        <h2 className="font-bold text-2xl">(20) Apps Found</h2>
         <label className="input">
           <svg
             className="h-[1em] opacity-50"

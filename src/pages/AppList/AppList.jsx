@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
-import { getStoreApp } from "../../utility/addToDB";
+import { getStoreApp, removeApp } from "../../utility/addToDB";
 import Ap from "../Ap/Ap";
 
 const AppList = () => {
   const [appList, setAppList] = useState([]);
   const data = useLoaderData();
-  console.log(data);
 
   useEffect(() => {
     const storedAppData = getStoreApp();
@@ -15,7 +14,13 @@ const AppList = () => {
       convertedStoredApps.includes(app.id)
     );
     setAppList(myAppList);
-  }, []);
+  }, [data]);
+
+  const handleUninstall = (id) => {
+    removeApp(id);
+    const remaining = appList.filter((app) => app.id !== id);
+    setAppList(remaining);
+  };
 
   return (
     <div>
@@ -32,7 +37,7 @@ const AppList = () => {
       </div>
       <div>
         {appList.map((a) => (
-          <Ap key={a.id} insApp={a}></Ap>
+          <Ap key={a.id} insApp={a} handleUninstall={handleUninstall}></Ap>
         ))}
         <figure>
           <img src="" alt="" />

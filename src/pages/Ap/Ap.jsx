@@ -2,8 +2,8 @@ import React from "react";
 import { Download } from "lucide-react";
 import { Star } from "lucide-react";
 
-const Ap = ({ insApp }) => {
-  const { image, reviews, ratingAvg, size, title, downloads } = insApp;
+const Ap = ({ insApp, handleUninstall }) => {
+  const { id, image, ratingAvg, size, title, downloads } = insApp;
   return (
     <div>
       <div className="flex justify-between m-4 shadow-sm p-4">
@@ -26,7 +26,10 @@ const Ap = ({ insApp }) => {
             </div>
           </div>
         </div>
-        <button className="bg-green-600 text-white px-6 py-2 rounded-xl">
+        <button
+          onClick={() => handleUninstall(id)}
+          className="bg-green-600 text-white px-6 rounded-xl"
+        >
           Uninstall
         </button>
       </div>
